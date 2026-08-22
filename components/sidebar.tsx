@@ -16,6 +16,7 @@ import {
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useSidebar } from '@/contexts/sidebar-context';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const navItems = [
   { href: '/', icon: LayoutDashboard, label: 'Dashboard' },
@@ -38,16 +39,24 @@ export function Sidebar() {
     isMobileOpen,
     setIsMobileOpen,
   } = useSidebar();
+  const isMobile = useIsMobile();
+  const effectiveMobileOpen = isMobile && isMobileOpen;
 
   useEffect(() => {
     setHydratedPathname(pathname);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!isMobile && isMobileOpen) {
+      setIsMobileOpen(false);
+    }
+  }, [isMobile, isMobileOpen, setIsMobileOpen]);
+
   const closeMobileSidebar = () => setIsMobileOpen(false);
 
   return (
     <>
-      {isMobileOpen && (
+      {effectiveMobileOpen && (
         <button
           type="button"
           aria-label="Close navigation menu"
@@ -57,11 +66,11 @@ export function Sidebar() {
       )}
       <aside
         data-collapsed={isCollapsed}
-        data-mobile-open={isMobileOpen}
+        data-mobile-open={effectiveMobileOpen}
         className={cn(
           'mobile-sidebar fixed left-0 top-0 z-40 flex h-screen flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-all duration-300',
           isCollapsed ? 'w-20' : 'w-64',
-          isMobileOpen ? 'mobile-sidebar-open' : 'mobile-sidebar-closed'
+          effectiveMobileOpen ? 'mobile-sidebar-open' : 'mobile-sidebar-closed'
         )}
       >
         {/* Header */}
@@ -84,15 +93,23 @@ export function Sidebar() {
         )}
         <button
           type="button"
-          aria-label={isMobileOpen ? 'Close navigation menu' : isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-label={
+            isMobile
+              ? effectiveMobileOpen
+                ? 'Close navigation menu'
+                : 'Open navigation menu'
+              : isCollapsed
+                ? 'Expand sidebar'
+                : 'Collapse sidebar'
+          }
           onClick={() => {
-            if (isMobileOpen) {
-              closeMobileSidebar();
+            if (isMobile) {
+              setIsMobileOpen(!effectiveMobileOpen);
               return;
             }
             setIsCollapsed(!isCollapsed);
           }}
-          aria-expanded={isMobileOpen || !isCollapsed}
+          aria-expanded={isMobile ? effectiveMobileOpen : !isCollapsed}
           className="rounded-lg p-1.5 hover:bg-sidebar-accent"
         >
           {isCollapsed ? (
