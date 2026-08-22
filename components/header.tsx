@@ -105,15 +105,16 @@ export function Header() {
           onClearAll={clearAll}
         />
 
-        <Link href="/profile">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-10 w-10 rounded-full"
-          >
+        <Button
+          asChild
+          variant="ghost"
+          size="icon"
+          className="h-10 w-10 rounded-full"
+        >
+          <Link href="/profile" aria-label="Open profile">
             <User className="h-5 w-5" />
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
     </header>
   );
