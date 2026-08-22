@@ -110,70 +110,70 @@ export default function AccountsPage() {
   const activeAccounts = accounts.filter((acc) => acc.status === 'active').length;
 
   return (
-    <div className="space-y-8">
+    <div className="accounts-page-shell">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="accounts-page-header">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Accounts</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Manage payment and settlement accounts
           </p>
         </div>
-        <Button className="gap-2 bg-primary hover:bg-primary/90">
+        <Button className="gap-2">
           <Plus className="h-4 w-4" />
           Add Account
         </Button>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="border-border">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+      <div className="accounts-summary-grid">
+        <Card>
+          <CardHeader className="account-metric-header">
+            <CardTitle className="account-metric-label">
               Total Balance
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold text-foreground">
+            <p className="account-metric-value">
               ${(totalBalance / 1000000).toFixed(1)}M
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-border">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+        <Card>
+          <CardHeader className="account-metric-header">
+            <CardTitle className="account-metric-label">
               Active Accounts
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold text-foreground">{activeAccounts}</p>
+            <p className="account-metric-value">{activeAccounts}</p>
           </CardContent>
         </Card>
 
-        <Card className="border-border">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
+        <Card>
+          <CardHeader className="account-metric-header">
+            <CardTitle className="account-metric-label">
               Total Accounts
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold text-foreground">{accounts.length}</p>
+            <p className="account-metric-value">{accounts.length}</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Accounts Table */}
-      <Card className="border-border">
+      <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="accounts-list-header">
             <div>
               <CardTitle>Accounts List</CardTitle>
               <CardDescription>
                 All your payment and settlement accounts
               </CardDescription>
             </div>
-            <div className="relative w-64">
+            <div className="accounts-search-field">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder="Search accounts..."
@@ -185,54 +185,52 @@ export default function AccountsPage() {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow className="border-border hover:bg-transparent">
-                  <TableHead>Account Name</TableHead>
-                  <TableHead>Account Number</TableHead>
-                  <TableHead>Bank Code</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead className="text-right">Balance</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Last Activity</TableHead>
-                  <TableHead className="w-24">Actions</TableHead>
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead>Account Name</TableHead>
+                <TableHead>Account Number</TableHead>
+                <TableHead>Bank Code</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead className="text-right">Balance</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Last Activity</TableHead>
+                <TableHead className="w-24">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filteredAccounts.map((account) => (
+                <TableRow key={account.id} className="hover:bg-secondary/50">
+                  <TableCell>
+                    <div>
+                      <p className="font-medium text-foreground">{account.name}</p>
+                      <p className="text-xs text-muted-foreground">{account.id}</p>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-foreground">{account.accountNumber}</TableCell>
+                  <TableCell className="text-foreground">{account.bankCode}</TableCell>
+                  <TableCell>{getTypeBadge(account.type)}</TableCell>
+                  <TableCell className="text-right font-semibold text-foreground">
+                    ${(account.balance / 1000).toFixed(1)}K
+                  </TableCell>
+                  <TableCell>{getStatusBadge(account.status)}</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">
+                    {account.lastActivity}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Edit2 className="h-4 w-4" />
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </div>
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredAccounts.map((account) => (
-                  <TableRow key={account.id} className="border-border hover:bg-secondary/50">
-                    <TableCell>
-                      <div>
-                        <p className="font-medium text-foreground">{account.name}</p>
-                        <p className="text-xs text-muted-foreground">{account.id}</p>
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-foreground">{account.accountNumber}</TableCell>
-                    <TableCell className="text-foreground">{account.bankCode}</TableCell>
-                    <TableCell>{getTypeBadge(account.type)}</TableCell>
-                    <TableCell className="text-right font-semibold text-foreground">
-                      ${(account.balance / 1000).toFixed(1)}K
-                    </TableCell>
-                    <TableCell>{getStatusBadge(account.status)}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {account.lastActivity}
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
-                          <Edit2 className="h-4 w-4" />
-                        </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+              ))}
+            </TableBody>
+          </Table>
         </CardContent>
       </Card>
     </div>

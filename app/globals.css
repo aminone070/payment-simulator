@@ -173,6 +173,49 @@
 }
 
 @layer components {
+  .accounts-page-shell {
+    @apply space-y-8;
+  }
+
+  .accounts-page-header {
+    @apply flex items-center justify-between gap-4;
+  }
+
+  .accounts-summary-grid {
+    @apply grid gap-4 md:grid-cols-3;
+  }
+
+  .account-metric-header {
+    @apply pb-2;
+  }
+
+  .account-metric-label {
+    @apply text-sm font-medium text-muted-foreground;
+  }
+
+  .account-metric-value {
+    @apply text-2xl font-bold text-foreground;
+    letter-spacing: -0.02em;
+  }
+
+  .accounts-summary-grid > [data-slot='card'] {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .accounts-summary-grid > [data-slot='card']:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px color-mix(in oklch, var(--primary) 14%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .accounts-list-header {
+    @apply flex items-center justify-between gap-4;
+  }
+
+  .accounts-search-field {
+    @apply relative w-64;
+  }
+
   .header-search {
     min-width: 0;
     max-width: 28rem;
@@ -203,6 +246,20 @@
   }
 
   @media (max-width: 767px) {
+    .accounts-page-header,
+    .accounts-list-header {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .accounts-page-header > button {
+      align-self: flex-start;
+    }
+
+    .accounts-search-field {
+      width: 100%;
+    }
+
     .mobile-sidebar {
       width: 16rem !important;
     }
